@@ -134,7 +134,7 @@ let ac;const tone=(...f)=>{try{ac=ac||new(window.AudioContext||webkitAudioContex
 const party=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='party';d.innerHTML=[...Array(46)].map((_,i)=>`<i style="left:${Math.random()*100}%;background:${['#f0643c','#ffd23f','#2f9e5b','#4db8dc','#e85d9b'][i%5]};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.append(d);setTimeout(()=>d.remove(),3600)};
 let combo=0;const YAY=['Correct!','Super!','Well done!','Wow!','Great!','Yes! You did it!'],yay=()=>combo>=3?`${combo} in a row! +5`:sh(YAY)[0];
 const hit=f=>{combo=f?combo+1:0;add((f?10:5)+(combo>=3?5:0));tone(523,659,784)};
-const STK='lion octopus rocket butterfly robot rainbow whale unicorn monkey pizza teddy owl astronaut dinosaur icecream dolphin kite star tiger trophy'.split(' ');
+const STK='lion octopus rocket butterfly robot turtle whale unicorn monkey pizza teddy owl astronaut dinosaur icecream dolphin kite star tiger trophy'.split(' ');
 const add=n=>{pt+=n;$('sc').textContent=pt+' pts'};
 let V=null;const pick=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.test(x.lang)),rank=x=>(/natural|neural|enhanced|premium|siri/i.test(x.name)?8:0)+(/google us|samantha|aria|jenny|ava|allison/i.test(x.name)?5:0)+(/en.US/i.test(x.lang)?3:/en.GB/i.test(x.lang)?2:0)-(/compact|espeak|eloquence|fred|zarvox|albert|bad news|bells|whisper|trinoids|junior|ralph/i.test(x.name)?9:0);V=v.sort((a,b)=>rank(b)-rank(a))[0]||null}catch{}};pick();try{speechSynthesis.onvoiceschanged=pick}catch{}
 const A=new Audio();A.preservesPitch=A.webkitPreservesPitch=true;let open1=false;
